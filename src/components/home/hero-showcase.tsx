@@ -9,23 +9,29 @@ import { BlurReveal } from "@/components/ui/blur-reveal";
 
 const FEATURED = [
   {
+    name: "Grand Theft Auto VI",
+    category: "Consolas",
+    image: "/images/gta-vi-ps5.jpg",
+    alt: "Imagen conceptual del disco de Grand Theft Auto VI para PlayStation 5",
+    note: "Imagen conceptual · no oficial",
+    href: "/catalogo?categoria=consolas",
+    position: "object-center",
+  },
+  {
     name: "iPhone 17 Pro",
     category: "Celulares",
     image: "/images/iphone-17-pro.jpg",
+    alt: "Imagen ilustrativa de iPhone 17 Pro",
+    note: "",
     href: "/catalogo?categoria=celulares",
     position: "object-top",
-  },
-  {
-    name: "MacBook Air M3",
-    category: "Notebooks",
-    image: "/images/macbook-flagship.jpg",
-    href: "/catalogo?categoria=notebooks",
-    position: "object-center",
   },
   {
     name: "PlayStation 5",
     category: "Consolas",
     image: "/images/ps5-flagship.jpg",
+    alt: "Imagen ilustrativa de PlayStation 5",
+    note: "",
     href: "/catalogo?categoria=consolas",
     position: "object-center",
   },
@@ -143,7 +149,7 @@ export function HeroShowcase() {
                 <Image
                   key={item.name}
                   src={item.image}
-                  alt={index === activeIndex ? `Imagen ilustrativa de ${item.name}` : ""}
+                  alt={index === activeIndex ? item.alt : ""}
                   fill
                   priority={index === 0}
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -161,6 +167,9 @@ export function HeroShowcase() {
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white sm:p-7">
                 <div>
                   <p className="text-xs font-medium text-white/75">{current.category}</p>
+                  {current.note && (
+                    <p className="mt-0.5 text-[11px] text-white/70">{current.note}</p>
+                  )}
                   <h2 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl text-white">
                     {current.name}
                   </h2>

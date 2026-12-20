@@ -6,7 +6,7 @@ import { WhatsappFloat } from "@/components/home/whatsapp-float";
 import { whatsappUrl, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contacto — Rial Electrónica",
+  title: "Contacto",
   description: "Atención comercial personalizada por WhatsApp, cotizaciones en el acto y soporte.",
 };
 

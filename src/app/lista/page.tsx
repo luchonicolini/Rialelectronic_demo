@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { WhatsappFloat } from "@/components/home/whatsapp-float";
 
 export const metadata: Metadata = {
-  title: "Lista de consulta — Rial Electrónica",
+  title: "Lista de consulta",
   description: "Equipos seleccionados para solicitar cotización y consultar disponibilidad directa por WhatsApp.",
 };
 

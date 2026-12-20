@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     // Project tooling and generated assets:
     ".opencode/**",
     "docs/**",
+    "playwright-report/**",
+    "test-results/**",
   ]),
 ]);
 

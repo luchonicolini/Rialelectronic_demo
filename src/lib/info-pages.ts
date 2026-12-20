@@ -197,10 +197,11 @@ export const infoPages: Record<InfoPageKey, InfoPageData> = {
 
 export function infoMetadata(key: InfoPageKey): Metadata {
   const page = infoPages[key];
-  const fullTitle = `${page.title} ${page.titleEmphasis} — Rial Electrónica`;
+  const shortTitle = `${page.title} ${page.titleEmphasis}`;
+  const fullTitle = `${shortTitle} · Rial Electrónica`;
 
   return {
-    title: fullTitle,
+    title: shortTitle,
     description: page.intro,
     alternates: { canonical: `/${key}` },
     openGraph: {

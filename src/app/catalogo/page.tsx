@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { WhatsappFloat } from "@/components/home/whatsapp-float";
 
 export const metadata: Metadata = {
-  title: "Catálogo de Productos — Rial Electrónica",
+  title: "Catálogo de Productos",
   description: "Equipos de tecnología originales con cotización al instante en dólares y USDT.",
 };
 

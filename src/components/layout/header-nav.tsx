@@ -16,7 +16,7 @@ export function HeaderNav({
 
   return (
     <nav aria-label="Navegación principal" className={className}>
-      <ul className={isVertical ? "flex flex-col" : "flex items-center gap-6 xl:gap-8"}>
+      <ul className={isVertical ? "flex flex-col" : "flex items-center gap-5 xl:gap-7"}>
         {NAV_ITEMS.map((item) => (
           <li key={item.href}>
             <Link

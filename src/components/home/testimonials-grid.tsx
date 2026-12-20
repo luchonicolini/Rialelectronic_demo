@@ -146,7 +146,7 @@ export function TestimonialsGrid() {
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-14">
         {/* Contenedor Oscuro de Testimonios idéntico a Nicolini Import */}
-        <div className="rounded-[28px] bg-[#111318] text-white py-12 sm:py-16 overflow-hidden shadow-2xl">
+        <div className="rounded-3xl bg-[#111318] text-white py-12 sm:py-16 overflow-hidden shadow-2xl">
           {/* Encabezado con Controles */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 px-6 sm:px-12 pb-8 sm:pb-10 border-b border-white/10">
             <div>

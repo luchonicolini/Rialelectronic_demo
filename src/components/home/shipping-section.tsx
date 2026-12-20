@@ -17,7 +17,7 @@ export function ShippingSection() {
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-14">
         <BlurReveal duration={0.65} yOffset={24}>
-          <div className="rounded-[20px] sm:rounded-[28px] border border-border bg-white p-6 sm:p-10 lg:px-10 lg:pt-14 lg:pb-8 shadow-[0_1px_3px_rgba(0,0,0,0.02)] text-foreground">
+          <div className="rounded-3xl border border-border bg-surface p-6 sm:p-10 lg:px-10 lg:pt-14 lg:pb-8 shadow-[0_1px_3px_rgba(0,0,0,0.02)] text-foreground">
             {/* Encabezado */}
             <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr] items-end gap-5 lg:gap-12 pb-7 lg:pb-9 border-b border-border/70">
               <h2
@@ -38,7 +38,7 @@ export function ShippingSection() {
             {/* Cuerpo: Efecto de Envío en Vivo y Rutas */}
             <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] items-stretch gap-8 lg:gap-12 py-7 sm:py-9">
               {/* Tarjeta Visual: Efecto de Envío con Mapa Urbano Auténtico */}
-              <div className="order-2 lg:order-1 relative rounded-[22px] sm:rounded-[24px] bg-[#f8f9fb] border border-border/80 p-5 sm:p-6 shadow-xs flex flex-col justify-between overflow-hidden min-h-[380px] sm:min-h-[420px]">
+              <div className="order-2 lg:order-1 relative rounded-2xl bg-background border border-border/80 p-5 sm:p-6 shadow-xs flex flex-col justify-between overflow-hidden min-h-[380px] sm:min-h-[420px]">
                 {/* Cabecera del Mapa en Vivo */}
                 <div className="flex items-center justify-between pb-3.5 border-b border-border/70">
                   <div className="flex items-center gap-2">
@@ -206,11 +206,14 @@ export function ShippingSection() {
                 </div>
 
                 {/* Pie del Mapa con Código de Tracking */}
-                <div className="flex items-center justify-between pt-2.5 border-t border-border/70">
-                  <span className="text-xs font-medium text-muted-foreground">
-                    Seguimiento: <strong className="text-foreground font-semibold">AR-9482103</strong>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-border/70">
+                  <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">
+                    Seguimiento:{" "}
+                    <strong className="text-foreground font-semibold font-mono">
+                      AR-9482103
+                    </strong>
                   </span>
-                  <span className="text-xs font-medium text-muted-foreground">
+                  <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">
                     Entrega asegurada
                   </span>
                 </div>

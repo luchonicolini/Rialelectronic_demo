@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!product) {
     return {
-      title: "Producto no encontrado — Rial Electrónica",
+      title: "Producto no encontrado",
     };
   }
 
@@ -49,7 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function ProductDetailPage({ params }: Props) {
+async function ProductDetailContent({ params }: Props) {
   const { slug } = await params;
   const product = getProductBySlug(slug);
 
@@ -60,13 +61,37 @@ export default async function ProductDetailPage({ params }: Props) {
   const relatedProducts = getRelatedProducts(product.id, product.categorySlug);
 
   return (
+    <ProductDetailView
+      product={product}
+      relatedProducts={relatedProducts}
+    />
+  );
+}
+
+function ProductDetailSkeleton() {
+  return (
+    <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10 xl:px-14">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
+        <div className="aspect-square w-full animate-pulse rounded-3xl bg-elevated" />
+        <div className="space-y-4">
+          <div className="h-5 w-32 animate-pulse rounded bg-elevated" />
+          <div className="h-10 w-3/4 animate-pulse rounded bg-elevated" />
+          <div className="h-24 w-full animate-pulse rounded-2xl bg-elevated" />
+          <div className="h-12 w-full animate-pulse rounded-full bg-elevated" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function ProductDetailPage({ params }: Props) {
+  return (
     <div className="min-h-screen flex flex-col bg-background text-foreground antialiased selection:bg-[var(--accent)] selection:text-[var(--accent-contrast)]">
       <SiteHeader />
       <main id="contenido" className="flex-1">
-        <ProductDetailView
-          product={product}
-          relatedProducts={relatedProducts}
-        />
+        <Suspense fallback={<ProductDetailSkeleton />}>
+          <ProductDetailContent params={params} />
+        </Suspense>
       </main>
       <SiteFooter />
       <WhatsappFloat />

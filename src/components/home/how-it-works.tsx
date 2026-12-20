@@ -90,7 +90,7 @@ export function HowItWorks() {
             href={whatsappUrl("¡Hola Rial Electrónica! Quiero consultar el proceso de compra y cotización de un equipo.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-control bg-[var(--accent)] px-6 text-sm font-semibold text-white transition-opacity hover:opacity-95 sm:w-auto shadow-xs"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-7 py-3 text-sm font-semibold text-background transition-transform duration-200 hover:-translate-y-0.5 hover:opacity-95 active:translate-y-0 sm:w-auto shadow-sm"
           >
             Iniciar consulta por WhatsApp
             <ArrowUpRight className="size-4" />

@@ -19,8 +19,10 @@ import {
 } from "@/data/mock-catalog";
 import { ProductCard } from "@/components/commerce/product-card";
 import { useCart } from "@/context/cart-context";
+import { createCatalogSearcher } from "@/lib/catalog-search";
 
 const ITEMS_PER_PAGE = 12;
+const catalogSearcher = createCatalogSearcher(MOCK_FEATURED_PRODUCTS);
 
 type SortOption = "featured" | "price-asc" | "price-desc" | "newest" | "name";
 
@@ -199,15 +201,14 @@ export function CatalogBrowser() {
     return Array.from(new Set([...checked, ...unchecked.slice(0, 6)]));
   }, [availableBrands, selectedBrands, showAllBrands]);
 
-  // Filter and sort products
+  // Filter and sort products (con búsqueda fuzzy vía Fuse.js)
   const filteredProducts = useMemo(() => {
-    const normalizedQuery = searchQuery
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .trim();
+    const trimmedQuery = searchQuery.trim();
+    const baseProducts = trimmedQuery
+      ? catalogSearcher.search(trimmedQuery)
+      : MOCK_FEATURED_PRODUCTS;
 
-    const list = MOCK_FEATURED_PRODUCTS.filter((prod) => {
+    const list = baseProducts.filter((prod) => {
       // Category filter
       if (selectedCategory !== "todos" && prod.categorySlug !== selectedCategory) {
         return false;
@@ -223,32 +224,10 @@ export function CatalogBrowser() {
         return false;
       }
 
-      // Search text filter
-      if (normalizedQuery) {
-        const fullSearchTarget = (
-          prod.name +
-          " " +
-          prod.brand +
-          " " +
-          prod.category +
-          " " +
-          (prod.subtitleSpecs || "") +
-          " " +
-          (prod.specs || []).join(" ")
-        )
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .toLowerCase();
-
-        if (!fullSearchTarget.includes(normalizedQuery)) {
-          return false;
-        }
-      }
-
       return true;
     });
 
-    // Sorting
+    // Sorting (cuando hay búsqueda y orden "featured", conserva el ranking de relevancia de Fuse.js)
     if (sortBy === "price-asc") {
       list.sort((a, b) => a.priceUsd - b.priceUsd);
     } else if (sortBy === "price-desc") {
@@ -556,12 +535,13 @@ export function CatalogBrowser() {
             </button>
 
             {/* Ordenamiento */}
-            <label className="sort-control">
+            <label className="sort-control shrink-0">
               <span className="sr-only">Ordenar productos</span>
               <select
                 value={sortBy}
                 onChange={(e) => handleSortChange(e.target.value as SortOption)}
                 aria-label="Ordenar productos"
+                className="h-[42px] max-w-[210px] rounded-[10px] border border-border bg-surface px-3 text-[13px] font-medium text-foreground transition-colors hover:border-foreground/40 focus-visible:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/10 cursor-pointer"
               >
                 <option value="featured">Destacados primero</option>
                 <option value="price-asc">Menor precio</option>

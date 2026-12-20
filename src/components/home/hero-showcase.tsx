@@ -9,15 +9,6 @@ import { BlurReveal } from "@/components/ui/blur-reveal";
 
 const FEATURED = [
   {
-    name: "Grand Theft Auto VI",
-    category: "Consolas",
-    image: "/images/gta-vi-ps5.jpg",
-    alt: "Imagen conceptual del disco de Grand Theft Auto VI para PlayStation 5",
-    note: "Imagen conceptual · no oficial",
-    href: "/catalogo?categoria=consolas",
-    position: "object-center",
-  },
-  {
     name: "iPhone 17 Pro",
     category: "Celulares",
     image: "/images/iphone-17-pro.jpg",
@@ -35,7 +26,70 @@ const FEATURED = [
     href: "/catalogo?categoria=consolas",
     position: "object-center",
   },
+  {
+    name: "Grand Theft Auto VI",
+    category: "Consolas",
+    image: "/images/gta-vi-ps5.jpg",
+    alt: "Imagen conceptual del disco de Grand Theft Auto VI para PlayStation 5",
+    note: "Imagen conceptual · no oficial",
+    href: "/catalogo?categoria=consolas",
+    position: "object-center",
+  },
 ] as const;
+
+function TrustPillars({ className = "" }: { className?: string }) {
+  return (
+    <div className={`border-t border-border/80 pt-6 sm:pt-7 ${className}`}>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-4">
+        <div className="flex items-start gap-3">
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-elevated border border-border/70 text-foreground">
+            <ShieldCheck className="size-4" aria-hidden="true" />
+          </div>
+          <div>
+            <h3 className="text-xs font-bold tracking-tight text-foreground uppercase">
+              Operación clara
+            </h3>
+            <p className="mt-0.5 text-[12px] leading-snug text-muted-foreground">
+              Confirmás todo antes de abonar
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-start gap-3">
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-elevated border border-border/70 text-foreground">
+            <BadgeCheck className="size-4" aria-hidden="true" />
+          </div>
+          <div>
+            <h3 className="text-xs font-bold tracking-tight text-foreground uppercase">
+              Equipos sellados
+            </h3>
+            <p className="mt-0.5 text-[12px] leading-snug text-muted-foreground">
+              Nuevos en caja cerrada de fábrica
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-start gap-3">
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-elevated border border-border/70 text-foreground">
+            <Headphones className="size-4" aria-hidden="true" />
+          </div>
+          <div>
+            <h3 className="text-xs font-bold tracking-tight text-foreground uppercase">
+              Atención directa
+            </h3>
+            <p className="mt-0.5 text-[12px] leading-snug text-muted-foreground">
+              Asesoramiento personalizado 1 a 1
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
+        Elegí lo que te interesa; la consulta por WhatsApp no confirma una reserva ni un pago.
+      </p>
+    </div>
+  );
+}
 
 export function HeroShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -47,16 +101,16 @@ export function HeroShowcase() {
 
   return (
     <section
-      className="w-full bg-background border-b border-border py-8 sm:py-12 lg:py-16"
+      className="w-full bg-background border-b border-border py-7 sm:py-12 lg:py-16"
       aria-labelledby="hero-title"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div className="grid items-center gap-9 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14">
+        <div className="grid items-center gap-7 sm:gap-9 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14">
           {/* Columna Izquierda: Tipografía y Conversión */}
           <BlurReveal blur={10} yOffset={20} duration={0.65} className="min-w-0 lg:pb-4">
             <h1
               id="hero-title"
-              className="max-w-[14ch] text-[clamp(2.5rem,5.5vw,5rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-foreground text-balance"
+              className="max-w-[14ch] text-[clamp(2.35rem,5.5vw,5rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-foreground text-balance"
             >
               Tecnología importada,{" "}
               <span className="mt-1 block font-serif font-normal italic tracking-normal text-foreground">
@@ -64,12 +118,12 @@ export function HeroShowcase() {
               </span>
             </h1>
 
-            <p className="mt-6 max-w-[53ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-4 sm:mt-6 max-w-[53ch] text-[15px] leading-relaxed text-muted-foreground sm:text-lg">
               Explorá equipos de tecnología y consultanos por WhatsApp. Antes de reservar, confirmamos
               juntos la variante, el precio, la disponibilidad y la entrega.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
                 href="/catalogo"
                 className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-foreground px-7 py-3 text-sm font-bold text-background transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-sm"
@@ -89,62 +143,14 @@ export function HeroShowcase() {
               </a>
             </div>
 
-            {/* Pilares de confianza editoriales */}
-            <div className="mt-9 sm:mt-11 border-t border-border/80 pt-6 sm:pt-7">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-4">
-                <div className="flex items-start gap-3">
-                  <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-elevated border border-border/70 text-foreground">
-                    <ShieldCheck className="size-4" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="text-xs font-bold tracking-tight text-foreground uppercase">
-                      Compra segura
-                    </h3>
-                    <p className="mt-0.5 text-[12px] leading-snug text-muted-foreground">
-                      Confirmás todo antes de abonar
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-elevated border border-border/70 text-foreground">
-                    <BadgeCheck className="size-4" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="text-xs font-bold tracking-tight text-foreground uppercase">
-                      100% Originales
-                    </h3>
-                    <p className="mt-0.5 text-[12px] leading-snug text-muted-foreground">
-                      Equipos nuevos en caja sellada
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-elevated border border-border/70 text-foreground">
-                    <Headphones className="size-4" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="text-xs font-bold tracking-tight text-foreground uppercase">
-                      Atención directa
-                    </h3>
-                    <p className="mt-0.5 text-[12px] leading-snug text-muted-foreground">
-                      Asesoramiento personalizado
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <p className="mt-6 text-[12px] leading-relaxed text-muted-foreground/80">
-                Elegí lo que te interesa; la consulta por WhatsApp no confirma una reserva ni un pago.
-              </p>
-            </div>
+            {/* Pilares visibles a la izquierda en Desktop (en mobile van debajo del showcase para mostrar la foto arriba del pliegue) */}
+            <TrustPillars className="hidden lg:block mt-11" />
           </BlurReveal>
 
           {/* Columna Derecha: Showroom Interactivo con Crossfade */}
           <BlurReveal blur={12} yOffset={24} delay={0.1} duration={0.7} className="min-w-0">
             {/* Tarjeta del Equipo Activo */}
-            <div className="relative aspect-[4/4.5] min-h-[340px] overflow-hidden rounded-[24px] bg-[#171d25] sm:aspect-[5/5] lg:aspect-[4/5] shadow-lg border border-border/60">
+            <div className="relative aspect-[4/4.2] min-h-[310px] overflow-hidden rounded-3xl bg-[var(--accent)] sm:aspect-[5/5] lg:aspect-[4/5] shadow-lg border border-border/60">
               {FEATURED.map((item, index) => (
                 <Image
                   key={item.name}
@@ -166,9 +172,9 @@ export function HeroShowcase() {
               {/* Contenido sobre la imagen */}
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white sm:p-7">
                 <div>
-                  <p className="text-xs font-medium text-white/75">{current.category}</p>
+                  <p className="text-xs font-medium text-white/80">{current.category}</p>
                   {current.note && (
-                    <p className="mt-0.5 text-[11px] text-white/70">{current.note}</p>
+                    <p className="mt-0.5 text-[11px] text-white/75">{current.note}</p>
                   )}
                   <h2 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl text-white">
                     {current.name}
@@ -180,7 +186,7 @@ export function HeroShowcase() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Consultar por ${current.name} en WhatsApp`}
-                  className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-[#171d25] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-md"
+                  className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-[var(--accent)] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-md"
                 >
                   <ArrowUpRight aria-hidden="true" className="size-5" />
                 </a>
@@ -198,14 +204,14 @@ export function HeroShowcase() {
               </Link>
 
               {/* Selector de equipos */}
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Elegir equipo destacado">
+              <div className="flex flex-wrap gap-1.5 sm:gap-2" role="group" aria-label="Elegir equipo destacado">
                 {FEATURED.map((item, index) => (
                   <button
                     key={item.name}
                     type="button"
                     onClick={() => setActiveIndex(index)}
                     aria-pressed={activeIndex === index}
-                    className={`min-h-10 rounded-full px-4 text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                    className={`min-h-9 sm:min-h-10 rounded-full px-3 sm:px-4 text-xs font-semibold transition-all duration-200 cursor-pointer ${
                       activeIndex === index
                         ? "bg-foreground text-background shadow-xs"
                         : "text-muted-foreground hover:bg-elevated hover:text-foreground"
@@ -217,6 +223,9 @@ export function HeroShowcase() {
               </div>
             </div>
           </BlurReveal>
+
+          {/* Pilares en Mobile / Tablet: debajo del showcase para mantener la foto protagonista visible al abrir */}
+          <TrustPillars className="lg:hidden mt-1" />
         </div>
       </div>
     </section>

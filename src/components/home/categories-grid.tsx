@@ -42,8 +42,8 @@ export function CategoriesGrid() {
           </div>
         </BlurReveal>
 
-        {/* Grilla de Podios de Hardware: 3 columnas en mobile, 6 en desktop */}
-        <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4">
+        {/* Grilla de Podios de Hardware: 2 columnas en mobile, 3 en tablet, 6 en desktop */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
           {MOCK_CATEGORIES.map((category) => (
             <motion.div
               key={category.id}
@@ -54,10 +54,10 @@ export function CategoriesGrid() {
               <Link
                 href={`/catalogo?categoria=${category.slug}`}
                 title={`Ver departamento: ${category.name}`}
-                className="group flex flex-col items-center text-center p-2 sm:p-2.5 rounded-[20px] transition-all duration-200 hover:bg-black/[0.02] dark:hover:bg-white/[0.03]"
+                className="group flex flex-col items-center text-center p-2.5 rounded-2xl transition-all duration-200 hover:bg-black/[0.02]"
               >
                 {/* Podio / Pedestal */}
-                <div className="relative w-full aspect-square max-w-[115px] sm:max-w-[135px] rounded-[22px] sm:rounded-[26px] bg-[#f4f5f8] dark:bg-elevated border border-black/[0.05] dark:border-border p-2.5 sm:p-3 flex items-center justify-center transition-all duration-300 group-hover:bg-white dark:group-hover:bg-surface group-hover:border-black/[0.12] dark:group-hover:border-border group-hover:shadow-[0_12px_24px_rgba(24,25,28,0.07)]">
+                <div className="relative w-full aspect-square max-w-[128px] sm:max-w-[135px] rounded-2xl bg-elevated/65 border border-border/70 p-3 flex items-center justify-center transition-all duration-300 group-hover:bg-surface group-hover:border-foreground/20 group-hover:shadow-[0_12px_24px_rgba(24,25,28,0.07)]">
                   <div className="relative w-full h-full">
                     <Image
                       src={category.image}

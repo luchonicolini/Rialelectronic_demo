@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { WhatsappFloat } from "@/components/home/whatsapp-float";
 
 export const metadata: Metadata = {
-  title: "Cómo Comprar — Rial Electrónica",
+  title: "Cómo Comprar",
   description: "Paso a paso para elegir, cotizar y recibir tu equipo con total seguridad y atención por WhatsApp.",
 };
 

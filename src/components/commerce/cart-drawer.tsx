@@ -243,7 +243,7 @@ export function CartDrawer() {
                         </Link>
                       </h4>
                       <div className="mt-1 flex items-baseline gap-1.5">
-                        <strong className="text-xs font-bold text-[#0D7A53] tabular-nums sm:text-sm">
+                        <strong className="text-xs font-bold text-[var(--success)] tabular-nums whitespace-nowrap sm:text-sm">
                           US$ {(item.product.priceUsd * item.quantity).toLocaleString("es-AR")}
                         </strong>
                         {item.quantity > 1 && (
@@ -259,17 +259,14 @@ export function CartDrawer() {
                       <div className="flex items-center rounded-full border border-border bg-elevated/40">
                         <button
                           type="button"
+                          disabled={item.quantity <= 1}
                           onClick={() =>
                             updateQuantity(item.product.id, item.quantity - 1)
                           }
                           aria-label={`Disminuir cantidad de ${item.product.name}`}
-                          className="flex size-7 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
+                          className="flex size-7 items-center justify-center text-muted-foreground transition-colors hover:text-foreground disabled:opacity-35 disabled:cursor-not-allowed"
                         >
-                          {item.quantity === 1 ? (
-                            <Trash2 className="size-3 text-red-500" />
-                          ) : (
-                            <Minus className="size-3" />
-                          )}
+                          <Minus className="size-3" />
                         </button>
                         <span className="w-5 text-center text-xs font-bold tabular-nums text-foreground">
                           {item.quantity}
@@ -300,7 +297,7 @@ export function CartDrawer() {
               </div>
 
               {/* Formulario Rápido Opcional para agilizar cotización */}
-              <div className="rounded-card border border-border bg-[#f7f8fa] p-3.5">
+              <div className="rounded-card border border-border bg-background p-3.5">
                 <button
                   type="button"
                   onClick={() => setShowFastFields((v) => !v)}

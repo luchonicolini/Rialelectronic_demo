@@ -13,13 +13,19 @@ export function SiteFooter() {
               <Link
                 href="/"
                 aria-label="Rial Electrónica, inicio"
-                className="inline-flex flex-col gap-1.5 leading-none group"
+                className="inline-flex items-center gap-3 leading-none group"
               >
-                <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white flex items-baseline">
-                  rial<span className="text-[var(--accent)] font-serif italic text-4xl">.</span>
+                <span className="flex size-9 items-center justify-center rounded-[7px] border border-white/80 text-xs font-bold tracking-[-0.08em] text-white transition-colors group-hover:bg-white group-hover:text-[#111318]">
+                  R
                 </span>
-                <span className="text-[10px] font-semibold tracking-[0.44em] uppercase text-[#c3c5c9]">
-                  electrónica
+                <span className="flex flex-col gap-0.5">
+                  <span className="text-lg font-bold tracking-[-0.02em] text-white">
+                    Rial <span className="font-normal text-[#c3c5c9]">Electrónica</span>
+                    <span className="text-emerald-400">.</span>
+                  </span>
+                  <span className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#c3c5c9]/80">
+                    Buenos Aires · Argentina
+                  </span>
                 </span>
               </Link>
 
@@ -265,17 +271,17 @@ export function SiteFooter() {
         </div>
 
         {/* Barra Inferior Legal y Copyright */}
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#c3c5c9]">
+        <div className="mt-12 pt-6 pb-10 sm:pb-0 sm:pr-14 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-[#c3c5c9] text-center sm:text-left">
           <span>© 2026 Rial Electrónica · Buenos Aires, Argentina</span>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
             <Link href="/terminos" className="hover:text-white transition-colors">
               Términos
             </Link>
             <Link href="/privacidad" className="hover:text-white transition-colors">
               Privacidad
             </Link>
-            <span className="text-white/40">·</span>
-            <span className="text-white/70">Propuesta de diseño no oficial</span>
+            <span className="hidden sm:inline text-white/40" aria-hidden="true">·</span>
+            <span className="w-full sm:w-auto text-white/70">Propuesta de diseño no oficial</span>
           </div>
         </div>
       </div>

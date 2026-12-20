@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { cn } from "@/lib/cn";
 
 interface CotizacionData {
   venta: number;
@@ -74,7 +75,10 @@ export function UsdtBadge({ className = "" }: { className?: string }) {
   return (
     <div
       title={tooltipText}
-      className={`inline-flex items-center gap-2 rounded-control border border-border bg-elevated/40 px-3 text-xs tracking-tight select-none cursor-default transition-colors hover:border-foreground/30 ${className}`}
+      className={cn(
+        "inline-flex items-center gap-2 rounded-control border border-border bg-elevated/40 px-3 text-xs tracking-tight select-none cursor-default transition-colors hover:border-foreground/30",
+        className
+      )}
     >
       <span
         data-status-dot={data.status === "live" ? "live" : undefined}

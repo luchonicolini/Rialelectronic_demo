@@ -57,7 +57,7 @@ export function WholesaleBanner() {
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-14">
         <BlurReveal blur={8} yOffset={15}>
-          <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-[#F2F4F7] border border-border/80 p-6 sm:p-10 lg:p-12 xl:p-14">
+          <div className="relative overflow-hidden rounded-3xl bg-elevated/60 border border-border/80 p-6 sm:p-10 lg:p-12 xl:p-14">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
               {/* Columna Izquierda: Mensaje Comercial Directo */}
               <div className="lg:col-span-6 flex flex-col gap-6">
@@ -129,7 +129,7 @@ export function WholesaleBanner() {
 
               {/* Columna Derecha: Vista previa auténtica de la lista de precios mayorista */}
               <div className="lg:col-span-6">
-                <div className="rounded-[1.75rem] bg-white dark:bg-background border border-border shadow-[0_12px_32px_rgba(0,0,0,0.04)] overflow-hidden">
+                <div className="rounded-2xl bg-surface border border-border shadow-[0_12px_32px_rgba(0,0,0,0.04)] overflow-hidden">
                   {/* Encabezado de la planilla */}
                   <div className="flex items-center justify-between px-5 py-4 border-b border-border/80 bg-slate-50/60 dark:bg-muted/40">
                     <div className="flex items-center gap-2">
@@ -169,7 +169,7 @@ export function WholesaleBanner() {
                           <span className="text-[11px] text-muted-foreground block">
                             {item.tierQty}
                           </span>
-                          <strong className="text-sm sm:text-base font-bold text-[#0D7A53] tabular-nums">
+                          <strong className="text-sm sm:text-base font-bold text-[var(--success)] tabular-nums whitespace-nowrap">
                             US$ {item.priceUsd.toLocaleString("es-AR")}
                           </strong>
                         </div>

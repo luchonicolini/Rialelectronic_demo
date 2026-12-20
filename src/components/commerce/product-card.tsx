@@ -48,19 +48,19 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
       <Link
         href={`/producto/${product.id}`}
         aria-label={`Ver detalles de ${product.name}`}
-        className="relative block aspect-[1/1.02] w-full rounded-[18px] sm:rounded-[22px] bg-[#f5f5f7] border border-black/[0.04] p-3 sm:p-5 overflow-hidden transition-all duration-300 group-hover:border-black/[0.12] group-hover:shadow-md"
+        className="relative block aspect-square w-full rounded-2xl bg-elevated/65 border border-border/70 p-4 sm:p-6 overflow-hidden transition-all duration-300 group-hover:border-foreground/20 group-hover:bg-surface group-hover:shadow-md"
       >
         {/* Badge de Descuento en Esquina Superior Derecha Biselada */}
         {product.discountBadge && (
-          <div className="absolute top-0 right-0 z-10 px-3 py-1.5 sm:px-3.5 sm:py-2 bg-[#f43f37] text-white rounded-bl-[18px] sm:rounded-bl-[20px] flex items-center justify-center shadow-xs font-bold leading-none select-none">
-            <span className="text-xs font-bold tracking-tight">
+          <div className="absolute top-0 right-0 z-10 px-2.5 py-1.5 sm:px-3 sm:py-1.5 bg-[var(--error)] text-white rounded-bl-2xl flex items-center justify-center shadow-xs font-bold leading-none select-none">
+            <span className="text-[11px] sm:text-xs font-bold tracking-tight whitespace-nowrap">
               {product.discountBadge}
             </span>
           </div>
         )}
 
         {/* Imagen Centrada con Efecto Zoom en Hover y Fallback Automático */}
-        <div className="relative w-full h-full flex items-center justify-center p-2">
+        <div className="relative w-full h-full flex items-center justify-center p-1.5 sm:p-2.5">
           <div className="relative w-full h-full transition-transform duration-500 ease-out group-hover:scale-105">
             <ProductImage
               src={product.image}
@@ -90,13 +90,13 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
       </div>
 
       {/* Footer: Precios y Botón Circular de Acción */}
-      <div className="mt-3.5 pt-2.5 flex items-center justify-between gap-2 border-t border-border/50">
-        <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-1.5 min-w-0">
-          <strong className="text-lg sm:text-xl font-bold text-[#0D7A53] tracking-tight leading-tight tabular-nums">
+      <div className="mt-3.5 pt-2.5 flex items-center justify-between gap-2 border-t border-border/60">
+        <div className="flex flex-col items-start gap-0.5 min-w-0">
+          <strong className="text-[15px] sm:text-lg font-bold text-[var(--success)] tracking-tight leading-tight tabular-nums whitespace-nowrap">
             US$ {product.priceUsd.toLocaleString("es-AR")}
           </strong>
           {product.originalPriceUsd && (
-            <span className="text-xs text-muted-foreground line-through leading-tight tabular-nums">
+            <span className="text-[11px] sm:text-xs text-muted-foreground line-through leading-tight tabular-nums whitespace-nowrap">
               US$ {product.originalPriceUsd.toLocaleString("es-AR")}
             </span>
           )}
@@ -143,7 +143,7 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
                     }
                   : { scale: 1 }
               }
-              className={`relative size-9 sm:size-10 rounded-full border flex items-center justify-center transition-colors duration-200 ${
+              className={`relative size-8 sm:size-10 rounded-full border flex items-center justify-center transition-colors duration-200 ${
                 justAdded
                   ? "border-emerald-600 bg-emerald-50 text-emerald-700 ring-4 ring-emerald-500/25 shadow-sm"
                   : inCart
@@ -195,7 +195,7 @@ export function ProductCard({ product, className = "" }: ProductCardProps) {
             rel="noopener noreferrer"
             aria-label={`Consultar cotización de ${product.name} por WhatsApp`}
             title="Consultar por WhatsApp"
-            className="size-9 sm:size-10 rounded-full bg-[#18191c] text-white flex items-center justify-center transition-all duration-300 hover:opacity-90 hover:scale-105 active:scale-95 shadow-2xs shrink-0"
+            className="size-8 sm:size-10 rounded-full bg-[var(--accent)] text-[var(--accent-contrast)] flex items-center justify-center transition-all duration-300 hover:opacity-90 hover:scale-105 active:scale-95 shadow-2xs shrink-0"
           >
             <ArrowUpRight className="size-4 sm:size-[18px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>

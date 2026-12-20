@@ -46,14 +46,14 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-md transition-colors">
-      <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center gap-3 px-4 sm:px-6 lg:h-20 lg:gap-6 lg:px-10 xl:px-14">
+      <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center gap-2.5 px-4 sm:gap-3 sm:px-6 lg:h-20 lg:gap-4 lg:px-8 xl:gap-6 xl:px-14">
         {/* Identidad / Logo */}
         <Link
           href="/"
           onClick={() => setPanel(null)}
           className="group flex shrink-0 items-center gap-2 text-[15px] font-semibold tracking-[-0.02em] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-surface sm:text-base"
         >
-          <span className="flex size-7 items-center justify-center border border-foreground text-[10px] font-bold tracking-[-0.08em] transition-colors group-hover:bg-foreground group-hover:text-background">
+          <span className="flex size-7 items-center justify-center rounded-[6px] border border-foreground text-[10px] font-bold tracking-[-0.08em] transition-colors group-hover:bg-foreground group-hover:text-background">
             R
           </span>
           <span>
@@ -69,20 +69,20 @@ export function SiteHeader() {
           action="/catalogo"
           method="GET"
           role="search"
-          className="relative hidden md:flex items-center flex-1 max-w-[220px] lg:max-w-[260px] xl:max-w-[300px] ml-auto lg:ml-4"
+          className="relative hidden md:flex items-center flex-1 min-w-[175px] max-w-[230px] lg:min-w-[185px] lg:max-w-[250px] xl:max-w-[300px] ml-auto lg:ml-2 xl:ml-4"
         >
           <SearchIcon className="absolute left-3.5 size-4 text-muted-foreground pointer-events-none" />
           <input
             ref={searchInputRef}
             type="search"
             name="q"
-            placeholder="¿Qué estás buscando?"
-            className="h-10 w-full rounded-control border border-border bg-elevated/50 pl-10 pr-3.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors duration-[var(--duration-feedback)] focus:border-foreground focus:bg-surface focus:outline-none focus:ring-1 focus:ring-foreground"
+            placeholder="Buscar equipos..."
+            className="h-10 w-full rounded-control border border-border bg-elevated/50 pl-10 pr-3 text-sm text-foreground placeholder:text-muted-foreground transition-colors duration-[var(--duration-feedback)] focus:border-foreground focus:bg-surface focus:outline-none focus:ring-1 focus:ring-foreground"
           />
         </form>
 
         {/* Acciones del lado derecho */}
-        <div className="flex items-center gap-2 sm:gap-2.5 ml-auto md:ml-0 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 ml-auto md:ml-0 shrink-0">
           {/* Lupa para Mobile (< md) */}
           <button
             type="button"
@@ -105,15 +105,13 @@ export function SiteHeader() {
             aria-label={`Ver carrito de cotizaciones${totalItems > 0 ? ` (${totalItems} artículos)` : ""}`}
             className="relative inline-flex h-10 items-center gap-2 rounded-control border border-border bg-elevated/50 px-2.5 sm:px-3.5 text-xs font-semibold text-foreground transition-colors duration-[var(--duration-feedback)] hover:bg-elevated hover:border-foreground/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-surface active:scale-[0.98]"
           >
-            <div className="relative flex items-center justify-center">
-              <ShoppingCart className="size-4 text-foreground shrink-0" aria-hidden="true" />
-              {totalItems > 0 && (
-                <span className="absolute -top-2 -right-2.5 flex min-w-4 h-4 items-center justify-center rounded-full bg-[var(--accent)] px-1 text-[9px] font-extrabold text-[var(--accent-contrast)]">
-                  {totalItems > 99 ? "99+" : totalItems}
-                </span>
-              )}
-            </div>
+            <ShoppingCart className="size-4 text-foreground shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Carrito</span>
+            {totalItems > 0 && (
+              <span className="inline-flex min-w-5 h-5 items-center justify-center rounded-full bg-[var(--accent)] px-1.5 text-[10px] font-bold text-[var(--accent-contrast)] tabular-nums leading-none">
+                {totalItems > 99 ? "99+" : totalItems}
+              </span>
+            )}
           </button>
 
           {/* Botón Menú Mobile */}

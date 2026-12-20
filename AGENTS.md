@@ -73,12 +73,14 @@ Construir una **demo comercial de alta calidad**, no una plantilla autogenerada.
 - Evitar la tentación de «mejorar» añadiendo gradientes, brillos, tarjetas o animaciones sin necesidad. El refinamiento suele consistir en quitar ruido y mejorar jerarquía.
 - En la entrega, distinguir entre revisión manual, revisión con Impeccable y pruebas automatizadas. No confundir una sugerencia de skill con validación funcional.
 
-## Preparación de herramientas al comenzar el código
-- **UI UX Pro Max está planificada, NO instalada.** Antes de la primera implementación visual, revisar su documentación oficial: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
-- Instalar solo en el agente elegido y con autorización del usuario para cambios de entorno. Ejemplo documentado para Codex: `npm install -g ui-ux-pro-max-cli`, seguido de `uipro init --ai codex` desde el proyecto. Para Antigravity u OpenCode, elegir la opción `--ai` correspondiente.
-- Verificar instalación, comandos reales y compatibilidad; registrar versión y resultados. Nunca afirmar que está instalada sin comprobarlo.
-- Utilizar UI UX Pro Max para consultar patrones UX, estructura de e-commerce y guías de accesibilidad **antes de implementar**; no aplicar automáticamente sus paletas, tipografías, estilos o estructura de landing.
-- Utilizar Impeccable, si está instalado, para crítica y refinamiento **después de implementar**. Las dos herramientas son complementarias, no autoridades de marca.
+## Herramientas de diseño y verificación en Codex
+Las habilidades se instalan en el perfil de usuario de Codex, fuera del repositorio. Comprobar disponibilidad y leer el SKILL.md correspondiente antes de usar cada una. Las copias de OpenCode son independientes. Registrar versiones o revisiones verificadas y limitaciones. Pedir autorización para nuevas instalaciones.
+
+1. **Antes de diseñar**, consultar [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) para navegación, búsqueda, accesibilidad y flujos de cotización. Usar Taste Skill (`design-taste-frontend`) para comparar composición, tipografía, fotografía y densidad, y `taste-copywriting` para revisar claridad y voseo. Preservar tokens, contenido verificado y documentos de marca.
+2. **Antes de programar**, distinguir propuestas generadas de capturas reales. Para navbar y hero, comparar tres direcciones, mostrar la elegida en claro y oscuro a 1440 y 390 px de referencia y esperar aprobación explícita. Revisar el acceso al buscador, lista, WhatsApp y catálogo, además de la legibilidad y el contraste.
+3. **Movimiento**, seleccionar las habilidades de Emil Kowalski pertinentes, por ejemplo `animate`, `review-animations` o `animation-performance`. Usar `scroll-craft` solo cuando el desplazamiento aporte información. Mantener scroll nativo cuando sea posible, permitir interrupciones y ofrecer una alternativa sin movimiento. Ninguna acción comercial debe depender de completar una animación.
+4. **Después de implementar**, usar Playwright para abrir la demo local y obtener capturas explícitas en los anchos del QA, incluyendo 390 px para el hero. La configuración actual de pruebas solo captura automáticamente en fallos. Revisar teclado, foco, menús, búsqueda y mensajes prearmados sin enviarlos. No actualizar referencias visuales sin inspeccionar diferencias.
+5. **Crítica y corrección**, contrastar las capturas con el diseño aprobado. Usar Impeccable para jerarquía (`critique`), accesibilidad (`audit`), casos límite (`harden`) y acabado (`polish`) según corresponda. Corregir dentro del alcance aprobado, repetir capturas y documentar qué se comprobó. No confundir una revisión de mockups con pruebas de la web.
 - Orden de prioridad ante conflictos: petición explícita del usuario → `DESIGN.md` y `README.md` → `AGENTS.md` → sugerencias de skills. Explicar cualquier cambio de diseño que requiera aprobación.
 
 ## Flujo de conversión obligatorio
@@ -90,8 +92,8 @@ Construir una **demo comercial de alta calidad**, no una plantilla autogenerada.
 ## English design brief — mandatory reading
 Before creating the navbar or hero, read [HERO_DESIGN_BRIEF.md](./HERO_DESIGN_BRIEF.md) alongside DESIGN.md and USER_FLOWS.md. First propose three distinct visual concepts, then prepare desktop/mobile dark/light designs for approval. Do not implement an unapproved hero concept or replace existing tokens with skill-generated defaults.
 
-## Primera tarea esperada
-Inicializar Next.js + TS estricto + Tailwind, tokens semánticos y tema claro/oscuro/sistema. Después construir Header + Hero v2, **sin inventar contenido ni alterar la dirección de arte aprobada**.
+## Estado de la demo
+La base Next.js, TypeScript y Tailwind ya existe. Conservarla al iterar sobre Header + Hero v2. Confirmar la dirección visual con el usuario antes de implementar cambios.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
@@ -102,3 +104,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
